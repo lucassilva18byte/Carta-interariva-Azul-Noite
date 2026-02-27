@@ -2,7 +2,8 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<title>Carta Interativa Azul Noite</title>
+<title>Carta Interativa - Azul Noite</title>
+
 <style>
 body {
   margin: 0;
@@ -17,15 +18,23 @@ body {
 }
 
 .card {
-  background: rgba(0,0,0,0.6);
+  background: rgba(0,0,0,0.65);
   padding: 50px;
   border-radius: 20px;
-  max-width: 600px;
+  max-width: 650px;
   box-shadow: 0 0 40px rgba(0,150,255,0.4);
   animation: fadeIn 1.5s ease-in-out;
 }
 
-h1 { color: #4dabf7; }
+h1 {
+  color: #4dabf7;
+  margin-bottom: 20px;
+}
+
+p {
+  font-size: 18px;
+  line-height: 1.6;
+}
 
 button {
   background: #1f6feb;
@@ -35,29 +44,66 @@ button {
   border-radius: 8px;
   cursor: pointer;
   margin-top: 20px;
+  font-size: 16px;
+  transition: 0.3s;
 }
 
-.hidden { display: none; }
+button:hover {
+  background: #4dabf7;
+  transform: scale(1.05);
+}
+
+.hidden {
+  display: none;
+}
 
 @keyframes fadeIn {
   from { opacity: 0; transform: translateY(20px); }
   to { opacity: 1; transform: translateY(0); }
 }
 </style>
+
 </head>
 <body>
 
 <div class="card">
-  <h1>Para Você ❤️</h1>
-  <p id="mensagem" class="hidden">
-    Desde que você apareceu na minha vida, tudo ficou mais bonito.
+
+  <h1>Para Você 💙</h1>
+
+  <p>
+    Existe algo que eu preciso te dizer...
   </p>
-  <button onclick="mostrarMensagem()">Clique aqui</button>
+
+  <button onclick="mostrarPrimeiraMensagem()">
+    Clique para descobrir
+  </button>
+
+  <p id="mensagem1" class="hidden">
+    Desde que você entrou na minha vida,
+    meus dias ficaram mais leves,
+    minhas noites mais tranquilas
+    e meu coração encontrou paz.
+  </p>
+
+  <button id="botao2" class="hidden" onclick="mostrarMensagemFinal()">
+    Ainda não acabou...
+  </button>
+
+  <p id="mensagemFinal" class="hidden">
+    Você é o meu lugar favorito no mundo.
+    💙✨
+  </p>
+
 </div>
 
 <script>
-function mostrarMensagem() {
-  document.getElementById("mensagem").classList.remove("hidden");
+function mostrarPrimeiraMensagem() {
+  document.getElementById("mensagem1").classList.remove("hidden");
+  document.getElementById("botao2").classList.remove("hidden");
+}
+
+function mostrarMensagemFinal() {
+  document.getElementById("mensagemFinal").classList.remove("hidden");
 }
 </script>
 
