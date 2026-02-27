@@ -1,111 +1,123 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html>
 <head>
-<meta charset="UTF-8">
-<title>Carta Interativa - Azul Noite</title>
+  <meta charset="UTF-8">
+  <title>Uma Carta Para Você 💙</title>
+  <style>
+    body {
+      margin: 0;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      font-family: 'Georgia', serif;
+      color: #e6f1ff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      text-align: center;
+    }
 
-<style>
-body {
-  margin: 0;
-  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
-  font-family: Georgia, serif;
-  color: #e6f1ff;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 100vh;
-  text-align: center;
-}
+    .card {
+      background: rgba(0, 0, 0, 0.65);
+      padding: 50px;
+      border-radius: 20px;
+      max-width: 650px;
+      box-shadow: 0 0 40px rgba(77, 171, 247, 0.4);
+      position: relative;
+    }
 
-.card {
-  background: rgba(0,0,0,0.65);
-  padding: 50px;
-  border-radius: 20px;
-  max-width: 650px;
-  box-shadow: 0 0 40px rgba(0,150,255,0.4);
-  animation: fadeIn 1.5s ease-in-out;
-}
+    h1 {
+      color: #4dabf7;
+      margin-bottom: 30px;
+    }
 
-h1 {
-  color: #4dabf7;
-  margin-bottom: 20px;
-}
+    h2 {
+      color: #74c0fc;
+    }
 
-p {
-  font-size: 18px;
-  line-height: 1.6;
-}
+    .frase {
+      display: none;
+      font-size: 1.2rem;
+      margin: 15px 0;
+      animation: fadeIn 1s ease-in-out;
+    }
 
-button {
-  background: #1f6feb;
-  color: white;
-  border: none;
-  padding: 12px 30px;
-  border-radius: 8px;
-  cursor: pointer;
-  margin-top: 20px;
-  font-size: 16px;
-  transition: 0.3s;
-}
+    button {
+      margin-top: 25px;
+      padding: 10px 25px;
+      font-size: 1rem;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      background: #1f6feb;
+      color: white;
+      transition: 0.3s;
+      position: relative;
+    }
 
-button:hover {
-  background: #4dabf7;
-  transform: scale(1.05);
-}
+    button:hover {
+      background: #4dabf7;
+      transform: scale(1.05);
+    }
 
-.hidden {
-  display: none;
-}
+    .hidden {
+      display: none;
+    }
 
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-</style>
-
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
 </head>
 <body>
+  <div class="card">
+    <h1>Para o Amor da Minha Vida 💌</h1>
 
-<div class="card">
+    <p class="frase">Desde o dia em que você entrou na minha vida, tudo mudou.</p>
+    <p class="frase">Os meus dias ficaram mais leves.</p>
+    <p class="frase">Meu coração encontrou paz.</p>
+    <p class="frase">E eu descobri que o amor pode ser simples e eterno.</p>
+    <p class="frase">Por isso hoje eu preciso te perguntar algo…</p>
 
-  <h1>Para Você 💙</h1>
+    <button onclick="mostrarFrase()">Clique para continuar 💙</button>
 
-  <p>
-    Existe algo que eu preciso te dizer...
-  </p>
+    <div id="pedido" class="hidden">
+      <h2>Você aceita continuar essa história comigo? 💍</h2>
+      <button onclick="aceitou()">💙 Sim</button>
+      <button onmouseover="fugir(this)">😅 Não</button>
+    </div>
 
-  <button onclick="mostrarPrimeiraMensagem()">
-    Clique para descobrir
-  </button>
+    <div id="final" class="hidden">
+      <h2>Você fez do meu mundo um lugar melhor 💙</h2>
+      <p>Prometo cuidar do nosso amor todos os dias.</p>
+    </div>
+  </div>
 
-  <p id="mensagem1" class="hidden">
-    Desde que você entrou na minha vida,
-    meus dias ficaram mais leves,
-    minhas noites mais tranquilas
-    e meu coração encontrou paz.
-  </p>
+  <script>
+    let index = 0;
+    const frases = document.querySelectorAll(".frase");
+    const botao = document.querySelector("button");
 
-  <button id="botao2" class="hidden" onclick="mostrarMensagemFinal()">
-    Ainda não acabou...
-  </button>
+    function mostrarFrase() {
+      if (index < frases.length) {
+        frases[index].style.display = "block";
+        index++;
+      } else {
+        botao.style.display = "none";
+        document.getElementById("pedido").classList.remove("hidden");
+      }
+    }
 
-  <p id="mensagemFinal" class="hidden">
-    Você é o meu lugar favorito no mundo.
-    💙✨
-  </p>
+    function fugir(btn) {
+      btn.style.position = "absolute";
+      btn.style.top = Math.random() * 200 + "px";
+      btn.style.left = Math.random() * 200 + "px";
+    }
 
-</div>
-
-<script>
-function mostrarPrimeiraMensagem() {
-  document.getElementById("mensagem1").classList.remove("hidden");
-  document.getElementById("botao2").classList.remove("hidden");
-}
-
-function mostrarMensagemFinal() {
-  document.getElementById("mensagemFinal").classList.remove("hidden");
-}
-</script>
-
+    function aceitou() {
+      document.getElementById("pedido").classList.add("hidden");
+      document.getElementById("final").classList.remove("hidden");
+    }
+  </script>
 </body>
 </html>
