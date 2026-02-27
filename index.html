@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Carta Interativa Azul Noite</title>
+<style>
+body {
+  margin: 0;
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  font-family: Georgia, serif;
+  color: #e6f1ff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  text-align: center;
+}
+
+.card {
+  background: rgba(0,0,0,0.6);
+  padding: 50px;
+  border-radius: 20px;
+  max-width: 600px;
+  box-shadow: 0 0 40px rgba(0,150,255,0.4);
+  animation: fadeIn 1.5s ease-in-out;
+}
+
+h1 { color: #4dabf7; }
+
+button {
+  background: #1f6feb;
+  color: white;
+  border: none;
+  padding: 12px 30px;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 20px;
+}
+
+.hidden { display: none; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+  <h1>Para Você ❤️</h1>
+  <p id="mensagem" class="hidden">
+    Desde que você apareceu na minha vida, tudo ficou mais bonito.
+  </p>
+  <button onclick="mostrarMensagem()">Clique aqui</button>
+</div>
+
+<script>
+function mostrarMensagem() {
+  document.getElementById("mensagem").classList.remove("hidden");
+}
+</script>
+
+</body>
+</html>
