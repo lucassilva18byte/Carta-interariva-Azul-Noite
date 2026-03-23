@@ -27,7 +27,13 @@
 
     h1 {
       color: #4dabf7;
-      margin-bottom: 30px;
+      margin-bottom: 15px;
+    }
+
+    .sub {
+      font-size: 0.9rem;
+      opacity: 0.7;
+      margin-bottom: 25px;
     }
 
     h2 {
@@ -38,20 +44,19 @@
       display: none;
       font-size: 1.2rem;
       margin: 15px 0;
-      animation: fadeIn 1s ease-in-out;
+      animation: fadeIn 0.8s ease-in-out;
     }
 
     button {
       margin-top: 25px;
-      padding: 10px 25px;
+      padding: 12px 28px;
       font-size: 1rem;
-      border-radius: 8px;
+      border-radius: 10px;
       border: none;
       cursor: pointer;
       background: #1f6feb;
       color: white;
       transition: 0.3s;
-      position: relative;
     }
 
     button:hover {
@@ -67,44 +72,78 @@
       from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
     }
+
+    .tap-hint {
+      margin-top: 20px;
+      font-size: 0.8rem;
+      opacity: 0.6;
+    }
   </style>
 </head>
 <body>
-  <div class="card">
+
+  <div class="card" id="card">
+
     <h1>Para o Amor da Minha Vida 💌</h1>
+    <div class="sub">Preparei algo especial pra você...</div>
 
     <p class="frase">Desde o dia em que você entrou na minha vida, tudo mudou.</p>
     <p class="frase">Os meus dias ficaram mais leves.</p>
     <p class="frase">Meu coração encontrou paz.</p>
     <p class="frase">E eu descobri que o amor pode ser simples e eterno.</p>
-    <p class="frase">Por isso hoje eu preciso te perguntar algo…</p>
+    <p class="frase">E foi aí que eu percebi uma coisa...</p>
 
-    <button onclick="mostrarFrase()">Clique para continuar 💙</button>
+    <button id="startBtn">💖 Começar</button>
 
     <div id="pedido" class="hidden">
-      <h2>Você aceita continuar essa história comigo? 💍</h2>
+      <h2>Você aceita continuar essa história comigo… para sempre? 💍</h2>
       <button onclick="aceitou()">💙 Sim</button>
       <button onmouseover="fugir(this)">😅 Não</button>
     </div>
 
     <div id="final" class="hidden">
       <h2>Você fez do meu mundo um lugar melhor 💙</h2>
-      <p>Prometo cuidar do nosso amor todos os dias.</p>
+      <p>E eu prometo cuidar do nosso amor todos os dias ❤️</p>
     </div>
+
+    <div class="tap-hint hidden" id="tapHint">toque na tela para continuar ✨</div>
+
   </div>
 
   <script>
     let index = 0;
     const frases = document.querySelectorAll(".frase");
-    const botao = document.querySelector("button");
+    const startBtn = document.getElementById("startBtn");
+    const pedido = document.getElementById("pedido");
+    const tapHint = document.getElementById("tapHint");
+
+    let iniciado = false;
+
+    startBtn.addEventListener("click", () => {
+      startBtn.style.display = "none";
+      tapHint.classList.remove("hidden");
+      iniciado = true;
+      mostrarFrase();
+    });
+
+    document.addEventListener("click", (e) => {
+
+      // evita conflito com botões
+      if (e.target.tagName === "BUTTON") return;
+
+      if (!iniciado) return;
+
+      mostrarFrase();
+    });
 
     function mostrarFrase() {
       if (index < frases.length) {
         frases[index].style.display = "block";
         index++;
       } else {
-        botao.style.display = "none";
-        document.getElementById("pedido").classList.remove("hidden");
+        tapHint.style.display = "none";
+        pedido.classList.remove("hidden");
+        iniciado = false;
       }
     }
 
@@ -115,9 +154,10 @@
     }
 
     function aceitou() {
-      document.getElementById("pedido").classList.add("hidden");
+      pedido.classList.add("hidden");
       document.getElementById("final").classList.remove("hidden");
     }
   </script>
+
 </body>
 </html>
